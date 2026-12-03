@@ -1,0 +1,15 @@
+Medición posterior a la corrección de detalle.
+Cambio: get_object_or_404 filtra por solicitudes_autorizadas(request.user).
+
+PT-16 detalle ajeno: status=404 ve_titulo=False
+CP-26 detalle propio: status=200 ve_titulo=True
+CP-02 anonimo detalle: status=302 location=/accounts/login/?next=/solicitudes/1/
+CP-27 id inexistente: status=404
+CP-24 cierre ajeno POST: status=404 estado=abierta
+CP-28 cierre GET dueno: estado=cerrada
+CP-25 cierre ajeno GET: status=404 estado=abierta
+CP-29 POST dueno: estado=cerrada
+CP-36 segundo POST: estado=cerrada mensajes=1
+
+manage.py check: System check identified no issues (0 silenced).
+manage.py test -v 1: 4 pruebas, OK.

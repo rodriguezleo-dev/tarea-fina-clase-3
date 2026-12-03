@@ -1,0 +1,10 @@
+Medición anterior a la corrección de detalle.
+Archivo medido: solicitudes/views.py
+SHA256: 6140E74725B4A4508D8486545A430BD9BB26BFCD96220E698E80349F8B47409C
+
+PT-16 detalle ajeno: status=200 ve_titulo=True
+CP-26 detalle propio: status=200 ve_titulo=True
+CP-02 anonimo detalle: status=302 location=/accounts/login/?next=/solicitudes/1/
+CP-27 id inexistente: status=404
+CP-24 cierre ajeno POST: status=404 estado=abierta
+CP-28 cierre GET dueno: estado=cerrada

@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="panel">
+  <h2>Mis solicitudes</h2>
+  <form class="filtros" method="get" action="{% url 'listado' %}">
+    {{ form.as_p }}
+    <div class="acciones">
+      <button type="submit">Filtrar</button>
+      <a class="enlace-boton" href="{% url 'listado' %}">Limpiar</a>
+    </div>
+  </form>
+  {% if form.errors %}
+    <p class="aviso">Corrige los filtros para consultar resultados.</p>
+  {% else %}
+    <ul class="lista">
+    {% for solicitud in page_obj %}
+      <li>
+        <a href="{% url 'detalle' solicitud.pk %}">{{ solicitud.titulo }}</a>
+        <span class="meta">{{ solicitud.fecha|date:'Y-m-d' }}</span>
+        <span class="meta">{{ solicitud.get_estado_display }}</span>
+      </li>
+    {% empty %}<li>No hay resultados.</li>{% endfor %}
+    </ul>
+    <nav class="paginacion" aria-label="Paginación">
+      {% if page_obj.has_previous %}
+        <a href="?{{ filtros }}{% if filtros %}&amp;{% endif %}page={{ page_obj.previous_page_number }}">Anterior</a>
+      {% endif %}
+      <span>Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span>
+      {% if page_obj.has_next %}
+        <a href="?{{ filtros }}{% if filtros %}&amp;{% endif %}page={{ page_obj.next_page_number }}">Siguiente</a>
+      {% endif %}
+    </nav>
+  {% endif %}
+</section>
+{% endblock %}
